@@ -1,4 +1,4 @@
-<CMakeList.txt>
+<CMakeLists.txt>
 -O2 -O2 -gはどこで？
 
 <Emscripten>
