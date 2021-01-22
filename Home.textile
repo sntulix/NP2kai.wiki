@@ -1,8 +1,5 @@
 1.39.20でためし
 
-<CMakeLists.txt>
--O2 -O2 -gはどこで？
-
 <Emscripten>
 -O0だと起動後にundefinedが出て動かない
 
@@ -10,7 +7,7 @@ WASM=1だと動かない。-s WASM_ASYNC_COMPILATION=0でもダメ
 -s RESERVED_FUNCTION_POINTERS=20でなおる？(emscripten2.0.1からはいらない？)
 ->EXPORTED_FUNCTIONSでもなおらない
 
--g0ははやい、きがする
+-g0は-gXより、はやい気がする
 
 -O1が-O2より体感的にはやい
 
@@ -21,7 +18,8 @@ WASM=1だと動かない。-s WASM_ASYNC_COMPILATION=0でもダメ
 -fno-rtti -fno-exceptionsおそくなったかも？
 
 <そのた>
-98の起動音がでないブラウザがあるのはaudioの初期化をまたせないと？
+98の起動音がならないブラウザがあるのはaudioの初期化をまたせないと？
+
 macOSブラウザでひらくとキーマップが106jpでない({が~になる)
 KEY_KEY106 = 0でもだめ
 ubuntu linux(arm64) chromiumはだいじょうぶ
@@ -38,11 +36,12 @@ nevent_progress draw?
 stdoutへの出力は遅くない。
 setTimeoutが描画とオーディオでそれぞれ呼ばれて重複してる？
 ->emscripten_set_main_loopで解決した？
+chromeでブラウザのメニューがでてるときはおそさがなくなる気がする
+np2kaiがcpuハンドリングをとってる？
+->emscripten_set_main_loop_timing()で解決
 
 DOSプロンプトになると遅くなる
 XMSドライバがはいるとおそくなる？
-chromeでブラウザのメニューがでてるときはおそさがなくなる気がする
-->np2kaiがcpuハンドリングをとってる？
 
 exec_allstepが時間かかってる？
 メモリアクセスが遅い？ー>jsエンジンの配列操作が遅い？
