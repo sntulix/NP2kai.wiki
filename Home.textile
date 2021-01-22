@@ -1,12 +1,28 @@
+1.39.20でためし
+
 <CMakeLists.txt>
 -O2 -O2 -gはどこで？
 
 <Emscripten>
 -O0だと起動後にundefinedが出て動かない
+
 WASM=1だと動かない。-s WASM_ASYNC_COMPILATION=0でもダメ
+-s RESERVED_FUNCTION_POINTERS=20でなおる？(emscripten2.0.1からはいらない？)
+->EXPORTED_FUNCTIONSでもなおらない
+
+-g0ははやい、きがする
+
+-O1が-O2より体感的にはやい
+
+-ALLOW_MEMORY_GROWTH=1は最適化がはたらかない、らしい
+
+-flto はやくなったかも
+
+-fno-rtti -fno-exceptionsおそくなったかも？
 
 <そのた>
-macOSだとキーマップが106jpでない({が~になる)
+98の起動音がでないブラウザがあるのはaudioの初期化をまたせないと？
+macOSブラウザでひらくとキーマップが106jpでない({が~になる)
 KEY_KEY106 = 0でもだめ
 ubuntu linux(arm64) chromiumはだいじょうぶ
 
@@ -14,17 +30,17 @@ emscripten_sleepをする箇所によっては音が分かれて鳴る？
 
 <パフォーマンス>
 macOS firefox おそい？ キーなどのレスポンスがおそい
-macOS safari はやい？ 起動音がでない
-macOS chrome ややはやい？ 起動音がでない
-
+macOS safari はやい？ 起動音がでない、リロードすると出る
+macOS chrome ややはやい？ 起動音がでない、リロードすると出る
 
 artic_callback おそい
 nevent_progress draw?
-STDOUTへの出力は遅くない。
+stdoutへの出力は遅くない。
 setTimeoutが描画とオーディオでそれぞれ呼ばれて重複してる？
 ->emscripten_set_main_loopで解決した？
 
 DOSプロンプトになると遅くなる
+XMSドライバがはいるとおそくなる？
 chromeでブラウザのメニューがでてるときはおそさがなくなる気がする
 ->np2kaiがcpuハンドリングをとってる？
 
@@ -42,3 +58,7 @@ exec_allstepが時間かかってる？
 <memo>
 ./sdl/em/compiler.h:#define EMSCRIPTEN_DIR "/emulator/np2kai/"
 #if defined(EMSCRIPTEN) && !defined(__LIBRETRO__)
+
+emscripten_set_main_loop()でメインループをまわしてみた
+emscripten_set_main_loop_timing()でVSYNCにあわせてnp2exec()がよばれるようになった
+->メインループでemscripten_sleep()をつかわなくていい
