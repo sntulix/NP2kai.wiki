@@ -8,7 +8,7 @@ WASM=1だと動かない。-s WASM_ASYNC_COMPILATION=0でもダメ
 <そのた>
 macOSだとキーマップが106jpでない({が~になる)
 KEY_KEY106 = 0でもだめ
-ubuntu linux chromiumだとだいじょうぶ
+ubuntu linux(arm64) chromiumはだいじょうぶ
 
 emscripten_sleepをする箇所によっては音が分かれて鳴る？
 
