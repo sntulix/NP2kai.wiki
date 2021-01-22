@@ -6,7 +6,11 @@
 WASM=1だと動かない。-s WASM_ASYNC_COMPILATION=0でもダメ
 
 <そのた>
-キーマップが106jpでない({が~になる)
+macOSだとキーマップが106jpでない({が~になる)
+KEY_KEY106 = 0でもだめ
+ubuntu linux chromiumだとだいじょうぶ
+
+emscripten_sleepをする箇所によっては音が分かれて鳴る？
 
 <パフォーマンス>
 macOS firefox おそい？ キーなどのレスポンスがおそい
@@ -27,11 +31,14 @@ chromeでブラウザのメニューがでてるときはおそさがなくな�
 exec_allstepが時間かかってる？
 メモリアクセスが遅い？ー>配列操作が遅い？
 
-<memo>
-emnp21kai.cfg
-./sdl/em/compiler.h:#define EMSCRIPTEN_DIR "/emulator/np2kai/"
+<設定>
+/emnp21kai.cfg
 
 <おそい関数>
 ./i386c/ia32/cpu.c:exec_allstep(void)
   ./i386c/cpumem.c:REG8 MEMCALL memp_read8_codefetch(UINT32 address) {
 
+
+<memo>
+./sdl/em/compiler.h:#define EMSCRIPTEN_DIR "/emulator/np2kai/"
+#if defined(EMSCRIPTEN) && !defined(__LIBRETRO__)
