@@ -3,9 +3,10 @@
 <Emscripten>
 -O0だと起動後にundefinedが出て動かない
 
-WASM=1だと動かない。-s WASM_ASYNC_COMPILATION=0でもダメ
+ok WASM=1だと動かない。-s WASM_ASYNC_COMPILATION=0でもダメ
 -s RESERVED_FUNCTION_POINTERS=20でなおる？(emscripten2.0.1からはいらない？)
-->EXPORTED_FUNCTIONSでもなおらない
+EXPORTED_FUNCTIONSでもなおらない
+->EMULATE_FUNCTION_POINTER_CASTSでなおった
 
 -g0は-gXより、はやい気がする
 
@@ -29,7 +30,7 @@ emscripten_sleepをする箇所によっては音が分かれて鳴る？
 <パフォーマンス>
 macOS firefox おそい？ キーなどのレスポンスがおそい
 macOS safari はやい？ 起動音がでない、リロードすると出る
-macOS chrome ややはやい？ 起動音がでない、リロードすると出る
+macOS chrome ややはやい？WASM=1ではやくなった 起動音がでない、リロードか、ユーザーがキーをなにかすると(ユーザーイベントが発生すると)AudioContextが有効になる(URL)
 
 artic_callback おそい
 nevent_progress draw?
@@ -37,14 +38,16 @@ stdoutへの出力は遅くない。
 setTimeoutが描画とオーディオでそれぞれ呼ばれて重複してる？
 ->emscripten_set_main_loopで解決した？
 chromeでブラウザのメニューがでてるときはおそさがなくなる気がする
-np2kaiがcpuハンドリングをとってる？
+
+ok np2kaiがcpuハンドリングをとってる？
 ->emscripten_set_main_loop_timing()で解決
 
 DOSプロンプトになると遅くなる
 XMSドライバがはいるとおそくなる？
 
 exec_allstepが時間かかってる？
-メモリアクセスが遅い？ー>jsエンジンの配列操作が遅い？
+メモリアクセスが遅い？->jsエンジンの配列操作が遅い？
+->WASM=1で速くなったはず。chromeはそう
 
 <設定>
 /emnp21kai.cfg
@@ -61,3 +64,4 @@ exec_allstepが時間かかってる？
 emscripten_set_main_loop()でメインループをまわしてみた
 emscripten_set_main_loop_timing()でVSYNCにあわせてnp2exec()がよばれるようになった
 ->メインループでemscripten_sleep()をつかわなくていい
+--> emscripten_set_main_loop_timingはWASM=1ならしないほうが描画のリフレッシュの見た目が自然？
