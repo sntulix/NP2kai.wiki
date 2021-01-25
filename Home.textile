@@ -60,8 +60,11 @@ exec_allstepが時間かかってる？
 <memo>
 ./sdl/em/compiler.h:#define EMSCRIPTEN_DIR "/emulator/np2kai/"
 #if defined(EMSCRIPTEN) && !defined(__LIBRETRO__)
+#endif /* EMSCRIPTEN */
 
 emscripten_set_main_loop()でメインループをまわしてみた
 emscripten_set_main_loop_timing()でVSYNCにあわせてnp2exec()がよばれるようになった
 ->メインループでemscripten_sleep()をつかわなくていい
 --> emscripten_set_main_loop_timingはWASM=1ならしないほうが描画のリフレッシュの見た目が自然？
+
+実行パフォーマンスはブラウザの開発ツールのパフォーマンスで見れるfpsだけでなくnp2execのイベントハンドリングの処理回数もみないとわからない
