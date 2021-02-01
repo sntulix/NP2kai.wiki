@@ -28,6 +28,7 @@ ubuntu linux(arm64) chromiumはだいじょうぶ
 emscripten_sleepをする箇所によっては音が分かれて鳴る？
 
 <パフォーマンス>
+WASM=0だと、
 macOS firefox おそい？ キーなどのレスポンスがおそい
 macOS safari はやい？ 起動音がでない、リロードすると出る
 macOS chrome ややはやい？WASM=1ではやくなった 起動音がでない、リロードか、ユーザーがキーをなにかすると(ユーザーイベントが発生すると)AudioContextが有効になる(URL)
